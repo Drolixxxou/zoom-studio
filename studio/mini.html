@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom Studio</title>
+<link rel="stylesheet" href="mini.css">
+</head>
+<body>
+<header class="tete">
+  <div class="marque">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="10" y="11.5" width="12" height="9" rx="1.5" fill="currentColor"/></svg>
+    <span>Zoom Studio</span>
+  </div>
+  <input id="recherche" type="search" placeholder="Chercher" aria-label="Chercher un zoom ou un son">
+  <label class="epingle" title="Garder la fenêtre au-dessus de DaVinci"><input type="checkbox" id="au-dessus" checked> Au-dessus</label>
+  <button id="app-complete" class="lien-app" title="Ouvrir l'application complète (aperçu, courbes, cadence)">Application</button>
+</header>
+
+<main class="colonnes">
+  <section class="colonne" aria-label="Zooms">
+    <div class="col-tete">
+      <h2>Zooms</h2>
+      <div class="puces" id="filtres-zooms"></div>
+    </div>
+    <ul class="liste" id="zooms"></ul>
+  </section>
+  <section class="colonne" aria-label="Whooshs et sons">
+    <div class="col-tete">
+      <h2>Whooshs &amp; sons</h2>
+      <div class="puces" id="filtres-sons"></div>
+    </div>
+    <ul class="liste" id="sons"></ul>
+  </section>
+</main>
+<footer class="pied" id="pied">Glisse un zoom ou un son sur ta timeline.</footer>
+
+<script src="zoomlib.js"></script>
+<script src="mini.js"></script>
+</body>
+</html>

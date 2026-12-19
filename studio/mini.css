@@ -1,0 +1,69 @@
+/* Zoom Studio — plugin compact : deux colonnes qui défilent */
+:root {
+  --blanc: #ffffff; --bleu: #0a47ff; --encre: #0033cc; --voile: #f0f4ff; --ligne: #d9e3ff; --doux: #8eabff;
+  --display: "Bahnschrift", "Segoe UI Variable Display", system-ui, sans-serif;
+  --texte: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--blanc); color: var(--encre); font: 12px/1.35 var(--texte);
+  display: flex; flex-direction: column; overflow: hidden; -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--bleu); outline-offset: 1px; border-radius: 5px; }
+
+.tete { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--ligne); }
+.marque { display: flex; align-items: center; gap: 6px; color: var(--bleu); white-space: nowrap; }
+.marque svg { width: 18px; height: 18px; }
+.marque span { font: 600 14px/1 var(--display); font-stretch: 85%; }
+#recherche {
+  flex: 1; min-width: 60px; border: 1px solid var(--ligne); border-radius: 999px; padding: 4px 10px; background: var(--voile); outline-color: var(--bleu);
+}
+#recherche::placeholder { color: var(--doux); }
+.epingle { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.epingle input { accent-color: var(--bleu); margin: 0; }
+.lien-app {
+  border: 1px solid var(--bleu); background: var(--blanc); color: var(--bleu); border-radius: 6px;
+  padding: 3px 8px; font-weight: 650; cursor: pointer; white-space: nowrap;
+}
+.lien-app:hover { background: var(--voile); }
+
+.colonnes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+.colonne { display: flex; flex-direction: column; min-height: 0; }
+.colonne + .colonne { border-left: 1px solid var(--ligne); }
+.col-tete { padding: 8px 8px 6px; border-bottom: 1px solid var(--ligne); }
+.col-tete h2 { margin: 0 0 6px 2px; font: 600 13px/1 var(--display); color: var(--bleu); }
+.puces { display: flex; flex-wrap: wrap; gap: 4px; }
+.puce {
+  border: 1px solid var(--ligne); background: var(--blanc); border-radius: 999px; padding: 1px 8px;
+  font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.puce:hover { border-color: var(--bleu); }
+.puce.actif { background: var(--bleu); border-color: var(--bleu); color: var(--blanc); }
+
+.liste { list-style: none; margin: 0; padding: 4px; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: var(--ligne) transparent; }
+.groupe { font: 600 11px/1 var(--display); color: var(--doux); padding: 10px 6px 5px; }
+.item {
+  display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 7px;
+  cursor: grab; user-select: none; border: 1px solid transparent;
+}
+.item:hover { background: var(--voile); border-color: var(--ligne); }
+.item:active { cursor: grabbing; background: #e3ebff; border-color: var(--bleu); }
+.item canvas { width: 34px; height: 20px; flex: none; }
+.item .txt { flex: 1; min-width: 0; }
+.item b { display: block; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item small { display: block; color: var(--doux); font-size: 10.5px; }
+.item .jouer {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--ligne); background: var(--blanc);
+  display: grid; place-items: center; cursor: pointer; color: var(--bleu); padding: 0;
+}
+.item .jouer svg { width: 11px; height: 11px; }
+.item .jouer:hover, .item .jouer.actif { background: var(--bleu); border-color: var(--bleu); color: var(--blanc); }
+.item .onde { width: 46px; height: 18px; }
+.vide { color: var(--doux); padding: 12px 8px; }
+
+.pied { padding: 5px 10px; border-top: 1px solid var(--ligne); color: var(--doux); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pied.ok { color: var(--bleu); font-weight: 600; }
+
+[hidden] { display: none !important; }

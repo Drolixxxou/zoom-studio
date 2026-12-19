@@ -1,0 +1,45 @@
+{
+	Tools = ordered() {
+		ZoomStudio = GroupOperator {
+			CtrlWZoom = false,
+			CustomData = { ZoomStudio = { Preset = "ar-rebond", Fps = 30 } },
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "Zoom", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "Zoom", Source = "Pivot", Name = "Point de zoom" },
+				Input2 = InstanceInput { SourceOp = "Zoom", Source = "MotionBlur", Name = "Flou de mouvement", Default = 1 },
+				Input3 = InstanceInput { SourceOp = "Zoom", Source = "Quality", Name = "Qualité du flou", Default = 6 },
+				Input4 = InstanceInput { SourceOp = "Zoom", Source = "ShutterAngle", Name = "Obturateur", Default = 180 },
+				Input5 = InstanceInput { SourceOp = "Zoom", Source = "Edges", Name = "Bords", Default = 3 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "Zoom", Source = "Output" }
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				Zoom = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Size = Input { SourceOp = "ZoomTaille", Source = "Value" },
+						Pivot = Input { Value = { 0.5, 0.5 } },
+						Center = Input { Value = { 0.5, 0.5 }, Expression = "Pivot" },
+						Edges = Input { Value = 3 },
+						MotionBlur = Input { Value = 1 },
+						Quality = Input { Value = 6 },
+						ShutterAngle = Input { Value = 180 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+				},
+				ZoomTaille = BezierSpline {
+					SplineColor = { Red = 20, Green = 80, Blue = 255 },
+					NameSet = true,
+					KeyFrames = {
+						[0] = { 1.0, RH = { 7.7, 1.0 } },
+						[11] = { 1.28, LH = { 2.2, 1.28 }, RH = { 17.5, 1.28 } },
+						[21] = { 1.22, LH = { 14.5, 1.22 } }
+					}
+				},
+			},
+		}
+	},
+	ActiveTool = "ZoomStudio"
+}

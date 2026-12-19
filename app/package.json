@@ -1,0 +1,9 @@
+{
+  "name": "zoom-studio",
+  "version": "1.0.0",
+  "description": "Zoom Studio pour DaVinci Resolve",
+  "main": "main.js",
+  "private": true,
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "^45.8.2" }
+}

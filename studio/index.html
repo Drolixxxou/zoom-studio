@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom Studio</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="barre">
+  <div class="marque">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="10" y="11.5" width="12" height="9" rx="1.5" fill="currentColor"/></svg>
+    <span>Zoom Studio</span>
+  </div>
+  <nav class="onglets" role="tablist">
+    <button role="tab" class="onglet actif" data-vue="zooms" aria-selected="true">Zooms</button>
+    <button role="tab" class="onglet" data-vue="sons" aria-selected="false">Whooshs &amp; sons</button>
+    <button role="tab" class="onglet" data-vue="perso" aria-selected="false">Mes zooms</button>
+  </nav>
+  <div class="barre-droite">
+    <label class="fps">Cadence
+      <select id="fps">
+        <option value="24">24 i/s</option><option value="25">25 i/s</option><option value="30" selected>30 i/s</option>
+        <option value="50">50 i/s</option><option value="60">60 i/s</option>
+      </select>
+    </label>
+    <label class="bascule" id="au-dessus-zone" hidden><input type="checkbox" id="au-dessus"> Toujours au-dessus</label>
+    <span id="lien" class="lien" title="">Hors ligne</span>
+    <button id="tout-installer" class="btn btn-plein">Installer les 30 zooms</button>
+  </div>
+</header>
+
+<main class="atelier">
+  <!-- Colonne gauche : listes -->
+  <aside class="liste" id="liste">
+    <section class="vue" data-vue="zooms">
+      <div class="filtres" role="group" aria-label="Filtrer">
+        <button class="puce actif" data-filtre="tout">Tout</button>
+        <button class="puce" data-filtre="in">Zoom in</button>
+        <button class="puce" data-filtre="out">Zoom out</button>
+        <button class="puce" data-filtre="combo">Combos</button>
+      </div>
+      <ul id="liste-zooms" class="items"></ul>
+    </section>
+    <section class="vue" data-vue="sons" hidden>
+      <div class="filtres" role="group" aria-label="Filtrer les sons" id="filtres-sons"></div>
+      <ul id="liste-sons" class="items"></ul>
+      <div class="pied-liste">
+        <p>Glisse un son directement sur ta timeline DaVinci. Ou importe-les tous dans le Media Pool : <b>Workspace › Scripts › Zoom Studio - Importer les sons</b>.</p>
+        <button id="ouvrir-sons" class="btn btn-ligne">Ouvrir le dossier des sons</button>
+      </div>
+    </section>
+    <section class="vue" data-vue="perso" hidden>
+      <ul id="liste-perso" class="items"></ul>
+      <p class="vide" id="perso-vide">Modifie la courbe d’un zoom puis clique sur <b>Enregistrer dans Mes zooms</b> : il apparaîtra ici.</p>
+    </section>
+  </aside>
+
+  <!-- Centre : moniteur + courbe -->
+  <section class="scene">
+    <div class="tete-zoom">
+      <div>
+        <input id="nom-zoom" class="nom-zoom" value="Douceur" aria-label="Nom du zoom" spellcheck="false">
+        <p id="desc-zoom" class="desc-zoom"></p>
+      </div>
+      <div class="chiffres">
+        <div><b id="c-duree">0,80</b><span>secondes</span></div>
+        <div><b id="c-images">24</b><span>images</span></div>
+        <div><b id="c-zoom">112</b><span>% max</span></div>
+      </div>
+    </div>
+
+    <div class="moniteur-cadre">
+      <canvas id="moniteur" aria-label="Aperçu du zoom"></canvas>
+      <div class="moniteur-info">
+        <span id="lecture-echelle">100 %</span>
+        <span class="astuce">Glisse le point bleu pour choisir où zoomer. Dépose une capture de ta vidéo pour tester dessus.</span>
+      </div>
+    </div>
+
+    <div class="transport">
+      <button id="lecture" class="btn-rond" aria-label="Lecture / pause">
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24"><rect x="7" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/></svg>
+      </button>
+      <label class="bascule"><input type="checkbox" id="boucle" checked> Boucle</label>
+      <label class="bascule"><input type="checkbox" id="flou" checked> Flou de mouvement</label>
+      <label class="bascule"><input type="checkbox" id="avec-son" checked> Son</label>
+      <span class="sep"></span>
+      <label class="curseur">Durée <input type="range" id="r-duree" min="0.15" max="6" step="0.01"><output id="o-duree"></output></label>
+      <label class="curseur">Intensité <input type="range" id="r-intensite" min="0.2" max="3" step="0.01" value="1"><output id="o-intensite">×1,0</output></label>
+    </div>
+
+    <div class="editeur">
+      <div class="editeur-tete">
+        <h2>Courbe du zoom</h2>
+        <div class="formes" id="formes" aria-label="Formes de courbe"></div>
+        <label class="bascule" title="Chaque segment part et arrive avec une vitesse nulle"><input type="checkbox" id="verrou" checked> Jamais de départ sec</label>
+      </div>
+      <canvas id="courbe" aria-label="Éditeur de courbe"></canvas>
+      <p class="aide">Glisse les points pour régler le zoom, les poignées pour régler l’accélération. Double-clic : ajouter un point. Suppr : effacer le point choisi.</p>
+      <div class="piste-son">
+        <div class="piste-nom"><span>Son</span><b id="son-choisi">Aucun</b><div id="glisser-son" class="glisseur petit" hidden>Glisser le son</div></div>
+        <canvas id="piste" aria-label="Piste son, glisse pour caler le son"></canvas>
+      </div>
+      <p class="aide" id="aide-calage">Choisis un son dans l’onglet Whooshs &amp; sons, puis glisse-le sur la piste pour le caler sur le zoom.</p>
+    </div>
+
+    <div class="actions">
+      <div id="glisser-zoom" class="glisseur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Glisse ce zoom sur ta timeline</div>
+      <span class="sep"></span>
+      <button id="enregistrer" class="btn btn-ligne">Enregistrer dans Mes zooms</button>
+            <button id="installer" class="btn btn-plein">Envoyer ce zoom dans DaVinci</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="zoomlib.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

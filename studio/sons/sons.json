@@ -1,0 +1,306 @@
+{
+ "categories": {
+  "souffle": "Souffles",
+  "surplus": "Surplus (au cas où)"
+ },
+ "sons": [
+  {
+   "id": "s01",
+   "cat": "surplus",
+   "nom": "Whoosh doux court",
+   "desc": "Passage léger, parfait sur un punch doux.",
+   "fichier": "surplus/01 - Whoosh doux court.wav",
+   "duree": 1.4,
+   "pic": 0.28,
+   "type": "whoosh"
+  },
+  {
+   "id": "s02",
+   "cat": "surplus",
+   "nom": "Whoosh doux moyen",
+   "desc": "Le whoosh à tout faire pour un zoom classique.",
+   "fichier": "surplus/02 - Whoosh doux moyen.wav",
+   "duree": 1.75,
+   "pic": 0.457,
+   "type": "whoosh"
+  },
+  {
+   "id": "s03",
+   "cat": "souffle",
+   "nom": "Whoosh aérien",
+   "desc": "Très souffle, beaucoup d'air, sans grave.",
+   "fichier": "01 - Whoosh aerien.wav",
+   "duree": 1.85,
+   "pic": 0.486
+  },
+  {
+   "id": "s04",
+   "cat": "surplus",
+   "nom": "Whoosh profond",
+   "desc": "Avec du corps et un grave qui passe.",
+   "fichier": "surplus/04 - Whoosh profond.wav",
+   "duree": 1.95,
+   "pic": 0.549,
+   "type": "whoosh"
+  },
+  {
+   "id": "s05",
+   "cat": "surplus",
+   "nom": "Swish aigu",
+   "desc": "Petit coup de vent aigu et rapide.",
+   "fichier": "surplus/05 - Swish aigu.wav",
+   "duree": 1.25,
+   "pic": 0.16,
+   "type": "whoosh"
+  },
+  {
+   "id": "s06",
+   "cat": "surplus",
+   "nom": "Fouet",
+   "desc": "Whip rapide qui claque en fin de passage.",
+   "fichier": "surplus/06 - Fouet.wav",
+   "duree": 1.3,
+   "pic": 0.276,
+   "type": "whoosh"
+  },
+  {
+   "id": "s07",
+   "cat": "surplus",
+   "nom": "Double whoosh",
+   "desc": "Deux passages, pour les zooms en deux crans.",
+   "fichier": "surplus/07 - Double whoosh.wav",
+   "duree": 1.82,
+   "pic": 0.699,
+   "type": "whoosh"
+  },
+  {
+   "id": "s08",
+   "cat": "surplus",
+   "nom": "Whoosh gauche → droite",
+   "desc": "Le son traverse l'image de gauche à droite.",
+   "fichier": "surplus/08 - Whoosh gauche droite.wav",
+   "duree": 1.75,
+   "pic": 0.441,
+   "type": "whoosh"
+  },
+  {
+   "id": "s09",
+   "cat": "surplus",
+   "nom": "Whoosh droite → gauche",
+   "desc": "Le son traverse l'image de droite à gauche.",
+   "fichier": "surplus/09 - Whoosh droite gauche.wav",
+   "duree": 1.75,
+   "pic": 0.431,
+   "type": "whoosh"
+  },
+  {
+   "id": "s10",
+   "cat": "surplus",
+   "nom": "Whoosh lourd",
+   "desc": "Passage massif pour un zoom dramatique.",
+   "fichier": "surplus/10 - Whoosh lourd.wav",
+   "duree": 2.25,
+   "pic": 0.759,
+   "type": "whoosh"
+  },
+  {
+   "id": "s11",
+   "cat": "surplus",
+   "nom": "Vent long",
+   "desc": "Souffle lent pour un push-in cinéma.",
+   "fichier": "surplus/11 - Vent long.wav",
+   "duree": 3.55,
+   "pic": 1.332,
+   "type": "whoosh"
+  },
+  {
+   "id": "s12",
+   "cat": "surplus",
+   "nom": "Whoosh synchro zoom",
+   "desc": "Culmine à la fin : se cale sur la fin du zoom.",
+   "fichier": "surplus/12 - Whoosh synchro zoom.wav",
+   "duree": 1.65,
+   "pic": 0.602,
+   "type": "whoosh"
+  },
+  {
+   "id": "s13",
+   "cat": "surplus",
+   "nom": "Riser court",
+   "desc": "Montée de tension de 1 s avant un zoom.",
+   "fichier": "surplus/13 - Riser court.wav",
+   "duree": 2.05,
+   "pic": 0.876,
+   "type": "transition"
+  },
+  {
+   "id": "s14",
+   "cat": "surplus",
+   "nom": "Riser long",
+   "desc": "Grande montée de 3 s.",
+   "fichier": "surplus/14 - Riser long.wav",
+   "duree": 4.05,
+   "pic": 2.927,
+   "type": "transition"
+  },
+  {
+   "id": "s15",
+   "cat": "souffle",
+   "nom": "Souffle inversé",
+   "desc": "Reverse qui aspire vers le point de coupe.",
+   "fichier": "02 - Souffle inverse.wav",
+   "duree": 3.45,
+   "pic": 3.378
+  },
+  {
+   "id": "s16",
+   "cat": "surplus",
+   "nom": "Downlifter",
+   "desc": "Descente après un impact ou un dézoom.",
+   "fichier": "surplus/16 - Downlifter.wav",
+   "duree": 3.25,
+   "pic": 0.099,
+   "type": "transition"
+  },
+  {
+   "id": "s17",
+   "cat": "surplus",
+   "nom": "Aspiration",
+   "desc": "Le son est aspiré vers l'avant (zoom in).",
+   "fichier": "surplus/17 - Aspiration.wav",
+   "duree": 1.85,
+   "pic": 0.793,
+   "type": "transition"
+  },
+  {
+   "id": "s18",
+   "cat": "surplus",
+   "nom": "Expiration",
+   "desc": "Le son s'échappe vers l'arrière (zoom out).",
+   "fichier": "surplus/18 - Expiration.wav",
+   "duree": 1.85,
+   "pic": 0.135,
+   "type": "transition"
+  },
+  {
+   "id": "s19",
+   "cat": "surplus",
+   "nom": "Impact sourd",
+   "desc": "Coup grave et feutré à l'arrivée du zoom.",
+   "fichier": "surplus/19 - Impact sourd.wav",
+   "duree": 3.25,
+   "pic": 0.01,
+   "type": "impact"
+  },
+  {
+   "id": "s20",
+   "cat": "surplus",
+   "nom": "Impact cinéma",
+   "desc": "Boom ample avec une longue queue de réverb.",
+   "fichier": "surplus/20 - Impact cinema.wav",
+   "duree": 4.65,
+   "pic": 0.32,
+   "type": "impact"
+  },
+  {
+   "id": "s21",
+   "cat": "surplus",
+   "nom": "Sub drop",
+   "desc": "Chute de grave pour poser un moment fort.",
+   "fichier": "surplus/21 - Sub drop.wav",
+   "duree": 1.85,
+   "pic": 0.012,
+   "type": "impact"
+  },
+  {
+   "id": "s22",
+   "cat": "surplus",
+   "nom": "Thud doux",
+   "desc": "Petit coup discret pour un punch.",
+   "fichier": "surplus/22 - Thud doux.wav",
+   "duree": 2.55,
+   "pic": 0.016,
+   "type": "impact"
+  },
+  {
+   "id": "s23",
+   "cat": "surplus",
+   "nom": "Hit claquant",
+   "desc": "Impact brillant qui claque.",
+   "fichier": "surplus/23 - Hit claquant.wav",
+   "duree": 3.45,
+   "pic": 0.013,
+   "type": "impact"
+  },
+  {
+   "id": "s24",
+   "cat": "surplus",
+   "nom": "Pop",
+   "desc": "Pop rond pour un texte ou un emoji qui apparaît.",
+   "fichier": "surplus/24 - Pop.wav",
+   "duree": 0.63,
+   "pic": 0.001,
+   "type": "ui"
+  },
+  {
+   "id": "s25",
+   "cat": "surplus",
+   "nom": "Pop grave",
+   "desc": "Pop plus bas et plus doux.",
+   "fichier": "surplus/25 - Pop grave.wav",
+   "duree": 0.7,
+   "pic": 0.002,
+   "type": "ui"
+  },
+  {
+   "id": "s26",
+   "cat": "surplus",
+   "nom": "Bloop",
+   "desc": "Bulle montante.",
+   "fichier": "surplus/26 - Bloop.wav",
+   "duree": 0.67,
+   "pic": 0.002,
+   "type": "ui"
+  },
+  {
+   "id": "s27",
+   "cat": "surplus",
+   "nom": "Clic",
+   "desc": "Clic sec de souris ou d'interface.",
+   "fichier": "surplus/27 - Clic.wav",
+   "duree": 0.11,
+   "pic": 0.002,
+   "type": "ui"
+  },
+  {
+   "id": "s28",
+   "cat": "surplus",
+   "nom": "Déclencheur photo",
+   "desc": "Obturateur d'appareil photo (freeze frame).",
+   "fichier": "surplus/28 - Declencheur photo.wav",
+   "duree": 0.225,
+   "pic": 0.004,
+   "type": "ui"
+  },
+  {
+   "id": "s29",
+   "cat": "surplus",
+   "nom": "Glitch court",
+   "desc": "Petit bug numérique.",
+   "fichier": "surplus/29 - Glitch court.wav",
+   "duree": 0.3,
+   "pic": 0.097,
+   "type": "ui"
+  },
+  {
+   "id": "s30",
+   "cat": "surplus",
+   "nom": "Glitch long",
+   "desc": "Bug numérique prolongé pour une transition.",
+   "fichier": "surplus/30 - Glitch long.wav",
+   "duree": 0.75,
+   "pic": 0.617,
+   "type": "ui"
+  }
+ ]
+}

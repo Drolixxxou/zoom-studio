@@ -1,0 +1,2 @@
+Mets ici tes whooshs, un sous-dossier par catégorie (ex. "Whooshs courts/").
+Puis lance : python outils/organiser-sons.py

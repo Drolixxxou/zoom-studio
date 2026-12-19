@@ -1,0 +1,15 @@
+# dépendances
+app/node_modules/
+
+# tes whooshs perso (packs SFX : jamais publiés)
+studio/sons/mes-sons/
+studio/sons/mes-sons.json
+outils/sources.local.json
+mes-sons-sources/*
+!mes-sons-sources/LISEZMOI.txt
+
+# fichiers de travail
+outils/_synthese/
+*.log
+.DS_Store
+Thumbs.db
